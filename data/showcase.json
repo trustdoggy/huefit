@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "id": "butter-yellow-sundress-model-a",
+      "garmentId": "butter-yellow-sundress",
+      "title": "Butter Yellow Sundress",
+      "subtitle": "Sample model A · estimated Light Spring · 87% palette match · made in ~13s",
+      "image": "/static/showcase/butter-yellow-sundress-model-a.jpg",
+      "alt": "AI-generated try-on of sample model A wearing the Butter Yellow Sundress"
+    },
+    {
+      "id": "lilac-knit-cardigan-model-b",
+      "garmentId": "lilac-knit-cardigan",
+      "title": "Lilac Knit Cardigan",
+      "subtitle": "Sample model B · estimated Soft Summer · 70% palette match · made in ~13s",
+      "image": "/static/showcase/lilac-knit-cardigan-model-b.jpg",
+      "alt": "AI-generated try-on of sample model B wearing the Lilac Knit Cardigan"
+    },
+    {
+      "id": "terracotta-linen-shirt-model-a",
+      "garmentId": "terracotta-linen-shirt",
+      "title": "Terracotta Linen Shirt",
+      "subtitle": "Sample model A · made in ~15s · one Clothsy credit",
+      "image": "/static/showcase/terracotta-linen-shirt-model-a.jpg",
+      "alt": "AI-generated try-on of sample model A wearing the Terracotta Linen Shirt"
+    }
+  ]
+}

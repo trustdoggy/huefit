@@ -1,0 +1,17 @@
+# runtime data — never commit
+data/huefit.sqlite3
+data/huefit.sqlite3-*
+data/results/
+data/garment_palettes.json
+.env
+.env.local
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# os
+.DS_Store

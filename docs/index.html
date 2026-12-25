@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="HueFit — a personal-colour fitting room powered by the Clothsy AI Virtual Try-On API. See any piece on you, in your colours.">
+  <meta name="color-scheme" content="light">
+  <title>HueFit — See it on you, in your colours</title>
+  <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="HueFit home">Hue<span>Fit</span></a>
+
+      <nav class="steps" aria-label="Your fitting room progress">
+        <button class="step" data-goto="photo" aria-current="step"><span class="step-n">1</span> Photo</button>
+        <button class="step" data-goto="profile" disabled><span class="step-n">2</span> Colour profile</button>
+        <button class="step" data-goto="edit" disabled><span class="step-n">3</span> The Edit</button>
+        <button class="step" data-goto="looks" disabled><span class="step-n">4</span> Look board <span class="count" id="lookCount" hidden>0</span></button>
+      </nav>
+
+      <p class="status-chip" id="statusChip" aria-live="polite"></p>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================== HERO ============================== -->
+    <section class="view" id="view-hero" data-view="hero">
+      <div class="wrap hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Personal colour · Virtual try-on · HackTheFashion Global ’26</p>
+          <p class="demo-banner"><strong>Static demo</strong> — the 12-season colour analysis and CIEDE2000 palette scoring run entirely in your browser. “Try on” replays the three real Clothsy AI results generated with live credits during the build; new live try-ons run in the server deployment (Dockerfile included in the repository).</p>
+          <h1>See it on you.<br><em>In your colours.</em></h1>
+          <p class="lede">Online fashion fails on two questions: <strong>“Will it suit me?”</strong> and <strong>“How will it look on me?”</strong>
+            HueFit answers both — it reads your colour season from one photo, scores every piece against your palette,
+            and dresses you in it with the Clothsy AI Virtual Try-On API.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" id="heroStart">Start your fitting room</button>
+            <a class="btn btn-ghost btn-lg" href="#how-it-works">How it works</a>
+          </div>
+          <p class="fineprint">Free · no account · photos are processed only to create your try-on.</p>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <figure class="hero-card hero-card-back">
+            <img src="static/img/catalog/cobalt-silk-blouse.jpg" alt="">
+          </figure>
+          <figure class="hero-card hero-card-mid">
+            <img src="static/img/catalog/terracotta-linen-shirt.jpg" alt="">
+          </figure>
+          <figure class="hero-card hero-card-front">
+            <img src="static/img/people/model-a.jpg" alt="">
+            <figcaption>AI-generated model photo</figcaption>
+          </figure>
+          <div class="hero-swatches" id="heroSwatches"></div>
+        </div>
+      </div>
+
+      <div class="wrap" id="how-it-works">
+        <ol class="how-grid">
+          <li class="how-card">
+            <span class="how-num">01</span>
+            <h2>One photo, your colour season</h2>
+            <p>We sample your skin and hair tones in CIELAB and estimate one of 12 seasonal palettes — then let you override it in one tap.</p>
+          </li>
+          <li class="how-card">
+            <span class="how-num">02</span>
+            <h2>Every piece, scored for you</h2>
+            <p>Each garment’s dominant colours are extracted and compared with your palette using the CIEDE2000 colour-difference formula.</p>
+          </li>
+          <li class="how-card">
+            <span class="how-num">03</span>
+            <h2>Try it on, for real</h2>
+            <p>Tap “Try on” and the Clothsy AI Virtual Try-On API renders you wearing the piece. Every image is labelled AI-generated.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================== PHOTO ============================== -->
+    <section class="view" id="view-photo" data-view="photo" hidden>
+      <div class="wrap narrow">
+        <p class="eyebrow">Step 1 of 4</p>
+        <h1 class="page-title">Your photo</h1>
+        <p class="lede">One clear, full-length photo of you facing the camera. It’s used to read your colour profile and to dress you with Clothsy AI — nothing else.</p>
+
+        <form id="photoForm" class="card form-card" novalidate>
+          <label class="dropzone" id="dropzone" for="photoInput">
+            <img id="photoPreview" alt="Your photo preview" hidden>
+            <span class="dz-empty" id="dzEmpty">
+              <strong>Choose a photo</strong>
+              <span>JPEG or PNG · up to 12 MB · full-length works best</span>
+            </span>
+            <input type="file" id="photoInput" name="photo" accept="image/jpeg,image/png" hidden>
+          </label>
+
+          <label class="consent">
+            <input type="checkbox" id="consentBox">
+            <span>I am 18 or older, the photo is mine (or of an adult who has agreed), and I consent to it being processed for
+              colour analysis and AI try-on generation.</span>
+          </label>
+
+          <p class="form-error" id="photoError" role="alert" hidden></p>
+          <p class="form-status" id="photoStatus" role="status" aria-live="polite"></p>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-lg" id="photoSubmit" disabled>Read my colours</button>
+          </div>
+        </form>
+
+        <div class="sample-block">
+          <p class="or"><span>or try it with an AI sample model</span></p>
+          <div class="sample-grid" id="sampleGrid"></div>
+          <p class="fineprint">Sample photos are AI-generated adults made for this demo — no real person’s photo is used.</p>
+        </div>
+
+        <p class="fineprint privacy-line">In this static demo your photo never leaves your browser — the colour profile is analysed on your device and nothing is uploaded or stored. In the hosted app the photo is sent to Clothsy AI to create your try-on and is <strong>not stored</strong> on our server.
+          <a href="privacy.html">Privacy &amp; AI disclosure</a></p>
+      </div>
+    </section>
+
+    <!-- ============================== PROFILE ============================== -->
+    <section class="view" id="view-profile" data-view="profile" hidden>
+      <div class="wrap">
+        <p class="eyebrow">Step 2 of 4</p>
+        <div class="profile-grid">
+          <div class="profile-main card">
+            <p class="label">Your estimated colour season</p>
+            <h1 class="season-title" id="seasonName">—</h1>
+            <p class="season-summary" id="seasonSummary"></p>
+
+            <ul class="traits" aria-label="Traits used for the estimate">
+              <li><span>Undertone</span><strong id="traitUndertone">—</strong></li>
+              <li><span>Depth</span><strong id="traitDepth">—</strong></li>
+              <li><span>Contrast</span><strong id="traitContrast">—</strong></li>
+              <li><span>Skin sample</span><strong id="traitSkin"><i class="dot" id="traitSkinDot"></i><span id="traitSkinHex"></span></strong></li>
+            </ul>
+
+            <p class="confidence" id="confidenceNote"></p>
+
+            <p class="label">Your palette</p>
+            <ul class="palette-row" id="paletteRow" aria-label="Palette colours"></ul>
+
+            <p class="season-tip" id="seasonTip"></p>
+
+            <div class="form-actions">
+              <button class="btn btn-primary btn-lg" id="toEdit">See the edit scored for me →</button>
+            </div>
+          </div>
+
+          <aside class="profile-side card">
+            <h2>Not quite you?</h2>
+            <p class="fineprint">Photo colour estimates are a guide, not a professional draping test (lighting changes everything). Pick the season you know is yours.</p>
+            <div class="season-grid" id="seasonGrid" role="group" aria-label="Choose another season"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== EDIT ============================== -->
+    <section class="view" id="view-edit" data-view="edit" hidden>
+      <div class="wrap">
+        <p class="eyebrow">Step 3 of 4</p>
+        <div class="edit-head">
+          <div>
+            <h1 class="page-title" id="editTitle">The Edit</h1>
+            <p class="lede" id="editSub"></p>
+          </div>
+          <div class="edit-controls">
+            <label class="select-label" for="seasonSelect">Scored for</label>
+            <select id="seasonSelect" class="select"></select>
+          </div>
+        </div>
+
+        <div class="filters" id="filters" role="tablist" aria-label="Filter by category"></div>
+
+        <ul class="catalog" id="catalog" aria-live="polite"></ul>
+
+        <p class="quota-note" id="quotaNote" hidden></p>
+
+        <section class="showcase" id="showcaseSection" hidden>
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Real Clothsy AI outputs</p>
+              <h2>Every result below spent a real credit</h2>
+            </div>
+            <p class="fineprint">Generated live with the Clothsy AI Virtual Try-On API during the build. Run out of demo slots? These are the same pipeline, end to end.</p>
+          </div>
+          <ul class="showcase-grid" id="showcaseGrid"></ul>
+        </section>
+      </div>
+    </section>
+
+    <!-- ============================== LOOKS ============================== -->
+    <section class="view" id="view-looks" data-view="looks" hidden>
+      <div class="wrap">
+        <p class="eyebrow">Step 4 of 4</p>
+        <div class="edit-head">
+          <div>
+            <h1 class="page-title">Your look board</h1>
+            <p class="lede" id="looksSub"></p>
+          </div>
+          <div class="edit-controls">
+            <button class="btn btn-ghost" id="clearLooks">Clear look board</button>
+          </div>
+        </div>
+        <p class="harmony" id="harmonyLine" hidden></p>
+        <ul class="looks-grid" id="looksGrid"></ul>
+        <div class="empty" id="looksEmpty" hidden>
+          <p>Nothing saved yet. Try a piece on and press <strong>Add to look board</strong>.</p>
+          <button class="btn btn-primary" id="looksToEdit">Back to the edit</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="brand footer-brand">Hue<span>Fit</span></p>
+        <p class="fineprint">Built for <strong>HackTheFashion Global ’26</strong> · Try-On Commerce track · Virtual try-on by the Clothsy AI Virtual Try-On API.</p>
+      </div>
+      <div class="fineprint">
+        <p>AI-generated try-on images · fit and colour may differ from the real garment.</p>
+        <p><a href="privacy.html">Privacy, consent &amp; AI disclosure</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================== FITTING ROOM DIALOG ============================== -->
+  <dialog id="tryonDialog" class="dialog" aria-labelledby="dialogTitle">
+    <div class="dialog-inner">
+      <button class="dialog-close" id="dialogClose" aria-label="Close fitting room">×</button>
+      <div class="dialog-garment">
+        <img id="dialogGarmentImg" alt="">
+        <div>
+          <p class="eyebrow" id="dialogGarmentMatch"></p>
+          <h2 id="dialogTitle">—</h2>
+          <p class="dialog-price" id="dialogGarmentPrice"></p>
+          <p class="fineprint" id="dialogGarmentPalette"></p>
+        </div>
+      </div>
+
+      <div class="dialog-stage" id="dialogStage">
+        <!-- progress -->
+        <div class="stage-progress" id="stageProgress">
+          <div class="mirror" aria-hidden="true"><span class="mirror-glow"></span></div>
+          <p class="stage-line" id="stageLine" role="status" aria-live="polite">Sending you to the studio…</p>
+          <p class="stage-meta" id="stageMeta"></p>
+          <div class="progress-track" aria-hidden="true"><span></span></div>
+          <ul class="stage-steps">
+            <li id="ps1" class="done">Photo ready</li>
+            <li id="ps2">Queued for Clothsy AI</li>
+            <li id="ps3">Creating your try-on</li>
+            <li id="ps4">Finishing touches</li>
+          </ul>
+        </div>
+
+        <!-- result -->
+        <div class="stage-result" id="stageResult" hidden>
+          <div class="compare" id="compare">
+            <img id="resultImg" alt="">
+            <img id="beforeImg" class="before" alt="Your original photo">
+            <input type="range" id="compareRange" min="0" max="100" value="35" aria-label="Compare your original photo with the AI try-on">
+            <span class="compare-tag tag-before">You</span>
+            <span class="compare-tag tag-after">Try-on</span>
+          </div>
+          <p class="ai-caption" id="aiCaption">AI-generated try-on — fit and colour may differ from the real garment.</p>
+          <div class="form-actions result-actions">
+            <button class="btn btn-primary" id="addToBoard">Add to look board</button>
+            <button class="btn btn-ghost" id="tryAnother">Try another piece</button>
+          </div>
+          <p class="fineprint" id="resultMeta"></p>
+        </div>
+
+        <!-- error -->
+        <div class="stage-error" id="stageError" hidden>
+          <p class="error-mark" aria-hidden="true">!</p>
+          <h3 id="errorTitle">We couldn’t finish that try-on</h3>
+          <p id="errorMessage" role="alert"></p>
+          <div class="form-actions">
+            <button class="btn btn-primary" id="retryTryon">Try again</button>
+            <button class="btn btn-ghost" id="errorReupload" hidden>Upload a new photo</button>
+            <button class="btn btn-ghost" id="seeExamples" hidden>See example looks</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>window.HUEFIT_BOOT = {"mode": "static", "liveTryonLimit": null, "samples": [{"id": "model-a", "label": "Sample model A", "note": "AI-generated adult · no real person", "image": "static/img/people/model-a.jpg"}, {"id": "model-b", "label": "Sample model B", "note": "AI-generated adult · no real person", "image": "static/img/people/model-b.jpg"}], "showcase": [{"id": "butter-yellow-sundress-model-a", "garmentId": "butter-yellow-sundress", "title": "Butter Yellow Sundress", "subtitle": "Sample model A · estimated Light Spring · 87% palette match · made in ~13s", "image": "static/showcase/butter-yellow-sundress-model-a.jpg", "alt": "AI-generated try-on of sample model A wearing the Butter Yellow Sundress"}, {"id": "lilac-knit-cardigan-model-b", "garmentId": "lilac-knit-cardigan", "title": "Lilac Knit Cardigan", "subtitle": "Sample model B · estimated Soft Summer · 70% palette match · made in ~13s", "image": "static/showcase/lilac-knit-cardigan-model-b.jpg", "alt": "AI-generated try-on of sample model B wearing the Lilac Knit Cardigan"}, {"id": "terracotta-linen-shirt-model-a", "garmentId": "terracotta-linen-shirt", "title": "Terracotta Linen Shirt", "subtitle": "Sample model A · made in ~15s · one Clothsy credit", "image": "static/showcase/terracotta-linen-shirt-model-a.jpg", "alt": "AI-generated try-on of sample model A wearing the Terracotta Linen Shirt"}]};</script>
+  <script src="static/js/huefit-static.js"></script>
+  <script src="static/js/app.js"></script>
+</body>
+</html>

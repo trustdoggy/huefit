@@ -1,0 +1,650 @@
+[
+ {
+  "id": "light-spring",
+  "name": "Light Spring",
+  "family": "Spring",
+  "undertone": "warm",
+  "depth": "light",
+  "accent": "#E8A15A",
+  "summary": "Warm, light and fresh — sunlit peach, butter and soft coral.",
+  "tip": "Keep contrast low and colours luminous: no heavy black or deep wine near the face.",
+  "anchors": [
+   {
+    "name": "Peach Blossom",
+    "hex": "#FFB5A7"
+   },
+   {
+    "name": "Warm Apricot",
+    "hex": "#F7C59F"
+   },
+   {
+    "name": "Buttercream",
+    "hex": "#FFF0B3"
+   },
+   {
+    "name": "Light Coral",
+    "hex": "#FF8C7A"
+   },
+   {
+    "name": "Fresh Mint",
+    "hex": "#B8E0C8"
+   },
+   {
+    "name": "Warm Turquoise",
+    "hex": "#4FC3C7"
+   },
+   {
+    "name": "Golden Tan",
+    "hex": "#D9A66C"
+   },
+   {
+    "name": "Ivory",
+    "hex": "#FFF6E5"
+   },
+   {
+    "name": "Light Camel",
+    "hex": "#D2B48C"
+   },
+   {
+    "name": "Soft Navy",
+    "hex": "#56688C"
+   }
+  ]
+ },
+ {
+  "id": "warm-spring",
+  "name": "Warm Spring",
+  "family": "Spring",
+  "undertone": "warm",
+  "depth": "medium",
+  "accent": "#E4572E",
+  "summary": "Golden and vivid — tomato red, warm turquoise and leaf green.",
+  "tip": "Choose clear, warm colours with golden undertones; cream beats pure white.",
+  "anchors": [
+   {
+    "name": "Tomato Red",
+    "hex": "#E4572E"
+   },
+   {
+    "name": "Golden Yellow",
+    "hex": "#F2B705"
+   },
+   {
+    "name": "Warm Turquoise",
+    "hex": "#00A6A6"
+   },
+   {
+    "name": "Coral",
+    "hex": "#FF6F61"
+   },
+   {
+    "name": "Leaf Green",
+    "hex": "#7CB342"
+   },
+   {
+    "name": "Peach",
+    "hex": "#FFA07A"
+   },
+   {
+    "name": "Camel",
+    "hex": "#C19A6B"
+   },
+   {
+    "name": "Cream",
+    "hex": "#FFF8DC"
+   },
+   {
+    "name": "Deep Teal",
+    "hex": "#00808C"
+   },
+   {
+    "name": "Warm Navy",
+    "hex": "#2E4372"
+   }
+  ]
+ },
+ {
+  "id": "clear-spring",
+  "name": "Clear Spring",
+  "family": "Spring",
+  "undertone": "warm",
+  "depth": "medium",
+  "accent": "#FF5A5F",
+  "summary": "Bright and high-contrast — clear coral, emerald and sunflower.",
+  "tip": "Wear clear, saturated colours in sharp contrast: bright white with true navy or tomato.",
+  "anchors": [
+   {
+    "name": "Bright Coral",
+    "hex": "#FF5A5F"
+   },
+   {
+    "name": "Sunflower",
+    "hex": "#FFC300"
+   },
+   {
+    "name": "Emerald",
+    "hex": "#00A86B"
+   },
+   {
+    "name": "Turquoise",
+    "hex": "#00CED1"
+   },
+   {
+    "name": "Warm White",
+    "hex": "#FFFDF0"
+   },
+   {
+    "name": "True Navy",
+    "hex": "#1B2A4A"
+   },
+   {
+    "name": "Tomato",
+    "hex": "#FF3B2F"
+   },
+   {
+    "name": "Warm Pink",
+    "hex": "#FF6FA5"
+   },
+   {
+    "name": "Golden Glow",
+    "hex": "#FFD54F"
+   },
+   {
+    "name": "Chocolate",
+    "hex": "#4B2E2B"
+   }
+  ]
+ },
+ {
+  "id": "light-summer",
+  "name": "Light Summer",
+  "family": "Summer",
+  "undertone": "cool",
+  "depth": "light",
+  "accent": "#8FB8E0",
+  "summary": "Cool, airy pastels — powder blue, soft lavender and rose quartz.",
+  "tip": "Stay light and soft: dusty pastels with cool undertones, and grey or soft navy instead of black.",
+  "anchors": [
+   {
+    "name": "Powder Blue",
+    "hex": "#A8C8E8"
+   },
+   {
+    "name": "Soft Lavender",
+    "hex": "#C9B8E8"
+   },
+   {
+    "name": "Rose Quartz",
+    "hex": "#F4C2C2"
+   },
+   {
+    "name": "Mint",
+    "hex": "#B8E6D0"
+   },
+   {
+    "name": "Sky Blue",
+    "hex": "#87CEEB"
+   },
+   {
+    "name": "Mauve",
+    "hex": "#C8A2C8"
+   },
+   {
+    "name": "Soft Navy",
+    "hex": "#4A5D8A"
+   },
+   {
+    "name": "Pearl Grey",
+    "hex": "#D3D3D3"
+   },
+   {
+    "name": "Raspberry Sorbet",
+    "hex": "#E89BB0"
+   },
+   {
+    "name": "Cream",
+    "hex": "#FAF7F0"
+   }
+  ]
+ },
+ {
+  "id": "cool-summer",
+  "name": "Cool Summer",
+  "family": "Summer",
+  "undertone": "cool",
+  "depth": "medium",
+  "accent": "#6E8FA8",
+  "summary": "Cool and refined — dusty rose, Wedgwood blue and plum.",
+  "tip": "Pick blue-based colours at medium depth; soften black into slate or charcoal blue.",
+  "anchors": [
+   {
+    "name": "Dusty Rose",
+    "hex": "#D48C9A"
+   },
+   {
+    "name": "Lavender Blue",
+    "hex": "#9BA7D9"
+   },
+   {
+    "name": "Wedgwood Blue",
+    "hex": "#6E8FA8"
+   },
+   {
+    "name": "Seafoam",
+    "hex": "#7FBFB0"
+   },
+   {
+    "name": "Plum",
+    "hex": "#7B4B6B"
+   },
+   {
+    "name": "Raspberry",
+    "hex": "#C04F72"
+   },
+   {
+    "name": "Slate Blue",
+    "hex": "#556B8D"
+   },
+   {
+    "name": "Soft White",
+    "hex": "#F5F5F0"
+   },
+   {
+    "name": "Pine",
+    "hex": "#3E5C50"
+   },
+   {
+    "name": "Mauve Pink",
+    "hex": "#C48B9F"
+   }
+  ]
+ },
+ {
+  "id": "soft-summer",
+  "name": "Soft Summer",
+  "family": "Summer",
+  "undertone": "cool",
+  "depth": "medium",
+  "accent": "#9CAF88",
+  "summary": "Muted and smoky — sage, dusty rose and slate.",
+  "tip": "Keep colours toned down with a grey edge; avoid loud, saturated brights.",
+  "anchors": [
+   {
+    "name": "Sage",
+    "hex": "#9CAF88"
+   },
+   {
+    "name": "Dusty Rose",
+    "hex": "#C08A8A"
+   },
+   {
+    "name": "Mauve",
+    "hex": "#A6889C"
+   },
+   {
+    "name": "Slate",
+    "hex": "#6B7A8F"
+   },
+   {
+    "name": "Burgundy Rose",
+    "hex": "#8E4A5B"
+   },
+   {
+    "name": "Rosewood",
+    "hex": "#9B6A6C"
+   },
+   {
+    "name": "Grey Teal",
+    "hex": "#5E8B8B"
+   },
+   {
+    "name": "Oyster",
+    "hex": "#E8E0D5"
+   },
+   {
+    "name": "Charcoal Blue",
+    "hex": "#3F4A5A"
+   },
+   {
+    "name": "Soft Berry",
+    "hex": "#A65A7A"
+   }
+  ]
+ },
+ {
+  "id": "warm-autumn",
+  "name": "Warm Autumn",
+  "family": "Autumn",
+  "undertone": "warm",
+  "depth": "medium",
+  "accent": "#B7410E",
+  "summary": "Rich and earthy — rust, mustard and olive.",
+  "tip": "Lean into golden, earthy colours: rust, mustard, olive and warm browns.",
+  "anchors": [
+   {
+    "name": "Rust",
+    "hex": "#B7410E"
+   },
+   {
+    "name": "Mustard",
+    "hex": "#D4A017"
+   },
+   {
+    "name": "Olive",
+    "hex": "#6B7D3A"
+   },
+   {
+    "name": "Burnt Orange",
+    "hex": "#CC5500"
+   },
+   {
+    "name": "Warm Brown",
+    "hex": "#7B4B2A"
+   },
+   {
+    "name": "Teal",
+    "hex": "#2F6F6B"
+   },
+   {
+    "name": "Cream",
+    "hex": "#F5E6C8"
+   },
+   {
+    "name": "Tomato",
+    "hex": "#D94F30"
+   },
+   {
+    "name": "Forest",
+    "hex": "#2E4A2E"
+   },
+   {
+    "name": "Golden Tan",
+    "hex": "#C68E4E"
+   }
+  ]
+ },
+ {
+  "id": "soft-autumn",
+  "name": "Soft Autumn",
+  "family": "Autumn",
+  "undertone": "warm",
+  "depth": "medium",
+  "accent": "#C0705A",
+  "summary": "Gentle and earthy — dusty terracotta, sage olive and camel.",
+  "tip": "Choose softer, muted earth tones in medium depth; nothing neon or icy.",
+  "anchors": [
+   {
+    "name": "Dusty Terracotta",
+    "hex": "#C0705A"
+   },
+   {
+    "name": "Sage Olive",
+    "hex": "#8A9A5B"
+   },
+   {
+    "name": "Moss Olive",
+    "hex": "#77724E"
+   },
+   {
+    "name": "Camel",
+    "hex": "#C19A6B"
+   },
+   {
+    "name": "Warm Taupe",
+    "hex": "#B8A28E"
+   },
+   {
+    "name": "Muted Mustard",
+    "hex": "#C2A03A"
+   },
+   {
+    "name": "Soft Rust",
+    "hex": "#B5654A"
+   },
+   {
+    "name": "Eucalyptus",
+    "hex": "#7E9A86"
+   },
+   {
+    "name": "Cream",
+    "hex": "#F2E8D5"
+   },
+   {
+    "name": "Warm Slate",
+    "hex": "#6E7B7A"
+   },
+   {
+    "name": "Rose Brown",
+    "hex": "#A66E62"
+   }
+  ]
+ },
+ {
+  "id": "deep-autumn",
+  "name": "Deep Autumn",
+  "family": "Autumn",
+  "undertone": "warm",
+  "depth": "deep",
+  "accent": "#C0563B",
+  "summary": "Deep and warm — terracotta, forest green and chocolate.",
+  "tip": "Go deeper and richer: terracotta, forest green, chocolate and wine love your warmth.",
+  "anchors": [
+   {
+    "name": "Terracotta",
+    "hex": "#C0563B"
+   },
+   {
+    "name": "Olive",
+    "hex": "#5A6B2F"
+   },
+   {
+    "name": "Moss Olive",
+    "hex": "#6B6B45"
+   },
+   {
+    "name": "Forest Green",
+    "hex": "#1F3D2B"
+   },
+   {
+    "name": "Camel",
+    "hex": "#B8864B"
+   },
+   {
+    "name": "Rust",
+    "hex": "#A8431F"
+   },
+   {
+    "name": "Chocolate",
+    "hex": "#4B2E23"
+   },
+   {
+    "name": "Mustard",
+    "hex": "#C9A227"
+   },
+   {
+    "name": "Wine",
+    "hex": "#6B2D3A"
+   },
+   {
+    "name": "Cream",
+    "hex": "#F0E2C8"
+   },
+   {
+    "name": "Deep Teal",
+    "hex": "#1F4E4A"
+   },
+   {
+    "name": "Espresso",
+    "hex": "#2E1F1A"
+   },
+   {
+    "name": "Golden Ochre",
+    "hex": "#B5892A"
+   }
+  ]
+ },
+ {
+  "id": "deep-winter",
+  "name": "Deep Winter",
+  "family": "Winter",
+  "undertone": "cool",
+  "depth": "deep",
+  "accent": "#1F4FBF",
+  "summary": "Deep, cool and bold — cobalt, emerald and cherry red.",
+  "tip": "Pair deep cool colours with crisp contrast: cobalt and emerald over charcoal and ink.",
+  "anchors": [
+   {
+    "name": "Cobalt Blue",
+    "hex": "#1F4FBF"
+   },
+   {
+    "name": "Emerald",
+    "hex": "#0B6B4F"
+   },
+   {
+    "name": "Cherry Red",
+    "hex": "#C8102E"
+   },
+   {
+    "name": "Black",
+    "hex": "#121212"
+   },
+   {
+    "name": "Pure White",
+    "hex": "#FFFFFF"
+   },
+   {
+    "name": "Deep Plum",
+    "hex": "#4B1E4E"
+   },
+   {
+    "name": "Royal Purple",
+    "hex": "#5B2A86"
+   },
+   {
+    "name": "Teal",
+    "hex": "#006D77"
+   },
+   {
+    "name": "Deep Berry",
+    "hex": "#8E1F4A"
+   },
+   {
+    "name": "Charcoal",
+    "hex": "#2B2B33"
+   }
+  ]
+ },
+ {
+  "id": "cool-winter",
+  "name": "Cool Winter",
+  "family": "Winter",
+  "undertone": "cool",
+  "depth": "deep",
+  "accent": "#0F52BA",
+  "summary": "Cool and jewel-toned — sapphire, burgundy and fuchsia.",
+  "tip": "Keep colours cool and clear: sapphire, burgundy and emerald, with icy accents.",
+  "anchors": [
+   {
+    "name": "Sapphire",
+    "hex": "#0F52BA"
+   },
+   {
+    "name": "Burgundy",
+    "hex": "#6E1423"
+   },
+   {
+    "name": "Emerald",
+    "hex": "#006B54"
+   },
+   {
+    "name": "Fuchsia",
+    "hex": "#C2185B"
+   },
+   {
+    "name": "Navy",
+    "hex": "#0B1F3A"
+   },
+   {
+    "name": "White",
+    "hex": "#FAFAFA"
+   },
+   {
+    "name": "Ice Pink",
+    "hex": "#F7C6D9"
+   },
+   {
+    "name": "Pine",
+    "hex": "#0E3B2E"
+   },
+   {
+    "name": "Charcoal",
+    "hex": "#33363F"
+   },
+   {
+    "name": "Cobalt",
+    "hex": "#2050C8"
+   },
+   {
+    "name": "Raspberry",
+    "hex": "#B3124B"
+   }
+  ]
+ },
+ {
+  "id": "clear-winter",
+  "name": "Clear Winter",
+  "family": "Winter",
+  "undertone": "cool",
+  "depth": "medium",
+  "accent": "#E11D2E",
+  "summary": "Crisp and high-contrast — true red, royal blue and hot pink.",
+  "tip": "Go for pure, saturated cool colours in sharp contrast with pure white or black.",
+  "anchors": [
+   {
+    "name": "True Red",
+    "hex": "#E11D2E"
+   },
+   {
+    "name": "Royal Blue",
+    "hex": "#1B3FCB"
+   },
+   {
+    "name": "Emerald",
+    "hex": "#008F5A"
+   },
+   {
+    "name": "Hot Pink",
+    "hex": "#E91E8C"
+   },
+   {
+    "name": "Pure White",
+    "hex": "#FFFFFF"
+   },
+   {
+    "name": "Black",
+    "hex": "#111111"
+   },
+   {
+    "name": "Turquoise",
+    "hex": "#00B8C8"
+   },
+   {
+    "name": "Violet",
+    "hex": "#6A2C91"
+   },
+   {
+    "name": "Lemon Yellow",
+    "hex": "#F4E04D"
+   },
+   {
+    "name": "Ice Blue",
+    "hex": "#CDEBF7"
+   },
+   {
+    "name": "Pine",
+    "hex": "#0A3D2C"
+   }
+  ]
+ }
+]

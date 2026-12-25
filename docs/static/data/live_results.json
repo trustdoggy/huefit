@@ -1,0 +1,20 @@
+{
+ "model-a|butter-yellow-sundress": {
+  "image": "static/showcase/butter-yellow-sundress-model-a.jpg",
+  "title": "Butter Yellow Sundress",
+  "subtitle": "Sample model A · estimated Light Spring · 87% palette match · made in ~13s",
+  "seconds": 12.7
+ },
+ "model-b|lilac-knit-cardigan": {
+  "image": "static/showcase/lilac-knit-cardigan-model-b.jpg",
+  "title": "Lilac Knit Cardigan",
+  "subtitle": "Sample model B · estimated Soft Summer · 70% palette match · made in ~13s",
+  "seconds": 12.7
+ },
+ "model-a|terracotta-linen-shirt": {
+  "image": "static/showcase/terracotta-linen-shirt-model-a.jpg",
+  "title": "Terracotta Linen Shirt",
+  "subtitle": "Sample model A · made in ~15s · one Clothsy credit",
+  "seconds": 15.3
+ }
+}
