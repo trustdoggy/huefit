@@ -11,6 +11,7 @@ colour difference; and one tap shows the piece **on you**, rendered by the
 |---|---|
 | **Live static demo (no install)** | https://trustdoggy.github.io/huefit/ — the same app running entirely in your browser; see [Demo modes](#demo-modes) |
 | **Source code** | https://github.com/trustdoggy/huefit (MIT) |
+| **Demo video (2:01)** | https://youtu.be/lTgrIVsUN6A — HackTheFashion Global '26 submission video |
 | **Track** | Try-On Commerce |
 | **Tech** | Python 3.12 · Flask · vanilla JS SPA · Pillow + NumPy colour science · SQLite job store · Docker |
 
